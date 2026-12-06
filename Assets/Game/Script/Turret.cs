@@ -3,35 +3,23 @@ using UnityEngine;
 
 public class Turret : MonoBehaviour
 {
-    [Header("Boutique")]
-    [SerializeField] private string _turrenName = "Tourelle";
-    [SerializeField] private int _cost = 50;
-    
-    [Header("Tir")]
-    [SerializeField] private float _range = 5f;
-    [SerializeField] private float _fireRate = 2f;
-    [SerializeField] private int _damage = 2;
-    [SerializeField] private GameObject _projectilePrefab;
-    
     [Header("Rotation")]
     [SerializeField] private Transform _head;
     [SerializeField] private float _turnSpeed = 8f;
     [SerializeField] private float _angleOffset = 0f;
 
+    private TurretLevelData _data;
     private Enemy _target;
     private float _fireCountdown = 0f;
 
-    public string GetName()
+    public void Init(TurretLevelData newData)
     {
-        return _turrenName;
+        _data = newData;
     }
-    public int GetCost()
-    {
-        return _cost;
-    }
-
     private void Update()
     {
+        if (_data == null) return;
+        
         FindTarget();
         
         if (_target == null) return;
@@ -42,14 +30,14 @@ public class Turret : MonoBehaviour
         if (_fireCountdown <= 0f)
         {
             Shoot();
-            _fireCountdown = 1f / _fireRate;
+            _fireCountdown = 1f / _data.GetFireRate();
         }
     }
 
     private void FindTarget()
     {
         _target = null;
-        Collider[] colliders = Physics.OverlapSphere(transform.position, _range);
+        Collider[] colliders = Physics.OverlapSphere(transform.position, _data.GetRange());
 
         foreach (Collider col in colliders)
         {
@@ -71,5 +59,30 @@ public class Turret : MonoBehaviour
         
         Quaternion targetRotation = Quaternion.LookRotation(direction) *  Quaternion.Euler(0f, _angleOffset, 0f);
         _head.rotation = Quaternion.Slerp(_head.rotation, targetRotation, _turnSpeed * Time.deltaTime);
+    }
+    
+    private void Shoot()
+    {
+        if (_data.GetProjectilePrefab() == null)
+        {
+            _target.TakeDamage(_data.GetDamage());
+            return;
+        }
+        
+        Vector3 start = transform.position + Vector3.up;
+        if (_head != null)
+        {
+            start = _head.position;
+        }
+        
+        GameObject bullet = Instantiate(_data.GetProjectilePrefab(), start, Quaternion.identity);
+        Projectile projectile = bullet.GetComponent<Projectile>();
+        projectile.Init(_target, _data.GetDamage());
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, _data.GetRange());
     }
 }

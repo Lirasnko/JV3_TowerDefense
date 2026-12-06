@@ -2,10 +2,8 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private float _speed = 3f;
-    [SerializeField] private int _health = 10;
-    [SerializeField] private int _reward = 10;
-    [SerializeField] private int _damage = 1;
+    private EnemyData _data;
+    private int _health;
     
     private GameManager _gameManager;
     private WaveManager _waveManager;
@@ -14,18 +12,21 @@ public class Enemy : MonoBehaviour
     private int _waypointIndex = 0;
     private bool _bIsDead = false;
 
-    public void Init(GameManager newGameManager, WaveManager newWaveManager, Waypoints newWaypoints)
+    public void Init(GameManager newGameManager, WaveManager newWaveManager, Waypoints newWaypoints, EnemyData newData)
     {
         _gameManager = newGameManager;
         _waveManager = newWaveManager;
         _waypoints = newWaypoints;
+        
+        _data = newData;
+        _health = _data.GetMaxHealth();
     }
 
     private void Update()
     {
         Transform target = _waypoints.GetPoint(_waypointIndex);
         
-        transform.position = Vector3.MoveTowards(transform.position, target.position, _speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target.position, _data.GetSpeed() * Time.deltaTime);
         transform.LookAt(target.position);
 
         if (Vector3.Distance(transform.position, target.position) < 0.05f)
@@ -51,7 +52,7 @@ public class Enemy : MonoBehaviour
     private void Die()
     {
         _bIsDead = true;
-        _gameManager.AddMoney(_reward);
+        _gameManager.AddMoney(_data.GetReward());
         _waveManager.EnemyRemoved();
         Destroy(gameObject);
     }
@@ -59,7 +60,7 @@ public class Enemy : MonoBehaviour
     private void ReachEnd()
     {
         _bIsDead = true;
-        _gameManager.LoseLife(_damage);
+        _gameManager.LoseLife(_data.GetDamage());
         _waveManager.EnemyRemoved();
         Destroy(gameObject);
     }

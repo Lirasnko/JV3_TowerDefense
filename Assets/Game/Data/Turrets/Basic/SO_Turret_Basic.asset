@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279902b61dbcfa443ad023202bce7a7a, type: 3}
+  m_Name: SO_Turret_Basic
+  m_EditorClassIdentifier: Assembly-CSharp::TurretData
+  _turretName: Basic
+  _buttonColor: {r: 0.2, g: 0.45, b: 0.75, a: 1}
+  _turretLevels:
+  - {fileID: 11400000, guid: 08f22d5098d5a57469bb0216e245145f, type: 2}
+  - {fileID: 11400000, guid: a8d3c555dc4343447abb7a44a48defdb, type: 2}
+  - {fileID: 11400000, guid: 8c8328241587e1542a5b8095db7d4402, type: 2}

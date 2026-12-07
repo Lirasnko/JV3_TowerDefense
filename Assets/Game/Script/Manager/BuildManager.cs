@@ -87,8 +87,11 @@ public class BuildManager : MonoBehaviour
     {
         TurretData data = support.GetTurret();
         int level = support.GetLevel();
-        support.DestroyTurret();
-        support.BuildTurret(data, level + 1);
-        _uiManager.UpdateInfoUI(support.GetTurret(), support.GetLevel(), support);
+        if (!_gameManager.Spend(_selectedTurret.GetTurretLevel(level + 1).GetCost()))
+        {
+            support.DestroyTurret();
+            support.BuildTurret(data, level + 1);
+            _uiManager.UpdateInfoUI(support.GetTurret(), support.GetLevel(), support);
+        }
     }
 }

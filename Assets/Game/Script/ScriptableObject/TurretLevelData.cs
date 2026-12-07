@@ -5,7 +5,7 @@ public class TurretLevelData : ScriptableObject
 {
     [Header("Shop")]
     [SerializeField] private int _cost = 50;
-    [SerializeField] private int _sell = 40;
+    [SerializeField] private int _sale = 40;
     [SerializeField] private GameObject _prefab;
 
     [Header("Shoot")]
@@ -18,9 +18,9 @@ public class TurretLevelData : ScriptableObject
     {
         return _cost;
     }
-    public int GetSell()
+    public int GetSale()
     {
-        return _sell;
+        return _sale;
     }
     public GameObject GetPrefab()
     {

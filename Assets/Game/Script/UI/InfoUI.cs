@@ -34,7 +34,7 @@ public class InfoUI : MonoBehaviour
         _rangeText.text = "Range : " + _turret.GetTurretLevel(_level).GetRange();
         _fireRateText.text = "Fire rate : " + _turret.GetTurretLevel(_level).GetFireRate();
         _damageText.text = "Damage : " + _turret.GetTurretLevel(_level).GetDamage();
-        _sellLabel.text = "Sell : " + _turret.GetTurretLevel(_level).GetSell() + " $";
+        _sellLabel.text = "Sell : " + _turret.GetTurretLevel(_level).GetSale() + " $";
         if (_level == _turret.GetTurretLevelCount() - 1)
         {
             _button.interactable = false;
@@ -61,10 +61,10 @@ public class InfoUI : MonoBehaviour
         _support = newSupport;
     }
 
-    public void SellTurret()
+    public void SaleTurret()
     {
         _support.DestroyTurret();
-        _gameManager.AddMoney(_turret.GetTurretLevel(_level).GetSell());
+        _gameManager.AddMoney(_turret.GetTurretLevel(_level).GetSale());
         _uiManager.CloseInfo();
     }
 }

@@ -3185,7 +3185,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1825324870}
         m_TargetAssemblyTypeName: InfoUI, Assembly-CSharp
-        m_MethodName: SellTurret
+        m_MethodName: SaleTurret
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

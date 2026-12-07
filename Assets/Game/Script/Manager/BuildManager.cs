@@ -6,21 +6,35 @@ public class BuildManager : MonoBehaviour
 {
     [SerializeField] private GameManager _gameManager;
     [SerializeField] private UIManager _uiManager;
+    [SerializeField] private CameraController _cameraController;
 
     private TurretData _selectedTurret;
     private TurretSupport _hoveredSupport;
+    private bool _pressOnMap = false;
 
     private void Update()
     {
-        if (Mouse.current == null) return;
+        Pointer pointer = Pointer.current;
+        if (pointer == null) return;
 
+        if (pointer.press.wasPressedThisFrame)
+        {
+            _pressOnMap = true;
+        }
+        
         if (EventSystem.current && EventSystem.current.IsPointerOverGameObject())
         {
+            _pressOnMap = false;
             SetHoveredSupport(null);
             return;
         }
+
+        if (_cameraController.IsPinching())
+        {
+            _pressOnMap = false;
+        }
         
-        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Ray ray = Camera.main.ScreenPointToRay(pointer.position.ReadValue());
         TurretSupport support = null;
 
         if (Physics.Raycast(ray, out RaycastHit hit, 500f))
@@ -30,7 +44,7 @@ public class BuildManager : MonoBehaviour
         
         SetHoveredSupport(support);
 
-        if (_hoveredSupport && Mouse.current.leftButton.wasPressedThisFrame)
+        if (_hoveredSupport && _pressOnMap && pointer.press.wasReleasedThisFrame)
         {
             Build(_hoveredSupport);
         }
